@@ -35,20 +35,6 @@ Indexes: unique station_id; 2dsphere on location; (station_id, timestamp desc) f
 humidity 0..100, pressure 300..1100), enums (status, condition, alert type), regex on
 station_id, nested checks (wind, GeoJSON), `validationAction: error`, level `strict`.
 
-## Report outline (5 marks)
-1 Problem and relevance | 2 Stack | 3 Schema diagram + embed vs reference reasoning |
-4 Validation rules + rejected-insert screenshot | 5 CRUD with screenshots |
-6 Each aggregation: purpose, pipeline, output | 7 PyMongo structure | 8 Conclusion
-
-## Likely viva questions
-- Why is readings separate from stations? (unbounded growth, 16 MB doc limit, query patterns)
-- What does `$lookup` do and when is it costly? (left outer join; index foreignField)
-- Difference between `$set` / `$addToSet` / `$push`?
-- Why validationAction error vs warn? strict vs moderate?
-- How does `$merge` stay idempotent here? (deterministic `_id`, keepExisting)
-- What does the compound index do for "latest reading"?
-- Be ready to change thresholds, add a `$match`, or group by another field live.
-
 ## Make it yours
 The brief asks for your own scenario: change the stations/cities, add a field
 (e.g. air_quality_index) with its validator, and add one pipeline of your own.
